@@ -6,7 +6,9 @@ $lib  = 'D:\IntelliJ IDEA Community Edition 2025.2.5\plugins\Kotlin\kotlinc\lib'
 $std  = "$env:USERPROFILE\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\2.2.20\kotlin-stdlib-2.2.20.jar"
 $libs = "libs\gson-2.14.0.jar;libs\jackson-databind-3.1.2.jar"
 
+if (Get-Process CryptoTool -ErrorAction SilentlyContinue) { throw 'CryptoTool.exe is still running - close it and run the build again.' }
 Remove-Item build, dist -Recurse -Force -ErrorAction SilentlyContinue
+if (Test-Path dist) { throw 'Could not delete dist - close CryptoTool.exe / Explorer windows on that folder.' }
 New-Item -ItemType Directory build\jar, build\input, build\icons | Out-Null
 
 # 1. compile Kotlin
@@ -33,4 +35,5 @@ Pop-Location
 & "$J\jpackage.exe" --type app-image --name CryptoTool --input build\input --main-jar CryptoTool.jar `
   --main-class SimpleUI --icon CryptoTool.ico --dest dist --app-version 1.0 `
   --java-options "-Xshare:auto -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Xmx256m"
+if ($LASTEXITCODE) { throw "jpackage failed" }
 Write-Host "Done: dist\CryptoTool\CryptoTool.exe"

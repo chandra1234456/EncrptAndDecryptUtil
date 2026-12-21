@@ -32,7 +32,7 @@ fun formatJson(jsonString: String): String? {
         val jsonElement = JsonParser.parseString(jsonString)
 
         // Pretty-print / standardize JSON output
-        val gson = GsonBuilder().setPrettyPrinting().create()
+        val gson = GsonBuilder().setPrettyPrinting().serializeNulls().create()
         gson.toJson(jsonElement)
     } catch (e: JsonSyntaxException) {
         null // Return null if not valid JSON
@@ -152,7 +152,7 @@ fun colorJsonInTextPane(textPane: JTextPane, jsonString: String) {
     val bracePattern = Regex("[{}\\[\\]]")
     val colonPattern = Regex(":")
 
-    val gson = GsonBuilder().setPrettyPrinting().create()
+    val gson = GsonBuilder().setPrettyPrinting().serializeNulls().create()
     val prettyJson = gson.toJson(JsonParser.parseString(jsonString))
 
     var i = 0
@@ -161,8 +161,8 @@ fun colorJsonInTextPane(textPane: JTextPane, jsonString: String) {
         var matched = false
 
         fun match(pattern: Regex, attr: AttributeSet) {
-            val m = pattern.find(prettyJson, i)
-            if (m != null && m.range.first == i) {
+            val m = pattern.matchAt(prettyJson, i)   // anchored at i: avoids rescanning the whole text each step
+            if (m != null) {
                 doc.insertString(doc.length, m.value, attr)
                 i = m.range.last + 1
                 matched = true

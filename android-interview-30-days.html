@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android Interview 30-Day Plan</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--accent:#3d5afe;--ok:#12b76a;--line:#e4e7ec}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181c26;--text:#e8eaf0;--muted:#98a2b3;--accent:#7c8cff;--ok:#32d583;--line:#2a3040}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{margin:0 0 4px;font-size:24px}
+.sub{color:var(--muted);margin-bottom:16px}
+.top{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px}
+.week{margin:26px 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.day.done{border-color:var(--ok)}
+.hd{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.num{min-width:54px;font-weight:700;color:var(--accent)}
+.ttl{flex:1;font-weight:600}
+.pill{font-size:12px;color:var(--muted)}
+.bd{display:none;padding:0 14px 14px 14px;border-top:1px solid var(--line)}
+.day.open .bd{display:block}
+.bd h4{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bd ul{margin:0;padding-left:20px}
+.bd label{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:600;cursor:pointer}
+.slot{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.slot span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Android Interview Plan: 30 Days x 1 Hour</h1>
+  <div class="sub">For 4+ years experience. Each day: 15 min concepts, 25 min Q&amp;A, 20 min code or practice. Tick a day when done; progress is saved in your browser.</div>
+  <div class="top">
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stat"><span id="count">0 / 30 days</span><span><button onclick="resetAll()">Reset</button></span></div>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+const W=["Week 1: Kotlin, OOP and Android Core","Week 2: Concurrency, Jetpack and UI","Week 3: Architecture, Data and Networking","Week 4: Quality, Scale and Interview Rounds","Final Days"];
+const D=[
+["Kotlin basics and null safety",["val/var, type inference, nullable types","Safe call, elvis, !!, let, lateinit vs lazy","Smart casts, when expression","String templates, ranges, loops"],"Write 10 null-safety snippets; explain lateinit vs lazy aloud."],
+["Kotlin OOP and type system",["Data, sealed, enum, object, companion","Interfaces, abstract classes, visibility","Delegation (by), property delegates","Generics: in/out, reified, variance"],"Model a UI state with a sealed interface and exhaustive when."],
+["Kotlin functional features",["Lambdas, higher-order functions","Scope functions: let, run, apply, also, with","Extension functions, inline, noinline, crossinline","Collections: map, filter, groupBy, fold, sequences"],"Rewrite 5 for-loops using collection operators."],
+["Java and OOP / SOLID",["4 pillars of OOP","SOLID with Android examples","equals/hashCode, immutability, String pool","Java vs Kotlin interop, @JvmStatic, @JvmOverloads"],"Refactor a God class into SOLID classes on paper."],
+["Design patterns",["Singleton, Factory, Builder, Observer","Adapter, Strategy, Decorator, Facade","Repository pattern","Which patterns Android itself uses"],"Implement Builder and Observer in Kotlin."],
+["Activity lifecycle and launch modes",["Lifecycle callbacks and order","Config changes, process death, state saving","Launch modes, task and back stack, intent flags","onNewIntent, deep links"],"Log lifecycle of 2 activities; kill process with adb and observe."],
+["Fragments and Navigation",["Fragment lifecycle vs view lifecycle","FragmentManager, back stack, result API","Navigation component, SafeArgs, nested graphs","Shared ViewModel, DialogFragment"],"Build a 3-screen nav graph with args and result passing."],
+["Components: Service, Receiver, Provider, Intents",["Started, bound, foreground services","Foreground service types (Android 14+)","BroadcastReceiver: manifest vs context","ContentProvider, implicit vs explicit intents, PendingIntent"],"Write a bound service and a dynamic receiver."],
+["Threading and the main thread",["Main thread, Looper, Handler, MessageQueue","Executors, thread pools","ANR causes and fixes","StrictMode"],"Reproduce an ANR, then fix it."],
+["Coroutines basics",["suspend, launch, async, runBlocking","Dispatchers: Main, IO, Default","Scopes: viewModelScope, lifecycleScope","withContext, structured concurrency"],"Run two API-style calls in parallel with async/await."],
+["Coroutines advanced",["Job, SupervisorJob, cancellation","CancellationException handling","try/catch vs CoroutineExceptionHandler","Testing coroutines, runTest"],"Write cancellable work and a test for it."],
+["Flow, StateFlow, SharedFlow",["Cold vs hot flows","StateFlow vs SharedFlow vs LiveData","flowOn, collectLatest, combine, zip, flatMapLatest","stateIn, repeatOnLifecycle, debounce for search"],"Build a debounced search box with Flow."],
+["ViewModel, LiveData, SavedState",["ViewModel scope and lifecycle","LiveData vs StateFlow","SavedStateHandle","One-shot events: Channel vs SharedFlow"],"Implement a screen with UiState and one-shot events."],
+["RecyclerView and custom views",["ViewHolder, recycling, DiffUtil, ListAdapter","Multiple view types, ConcatAdapter","Optimizing lists: setHasFixedSize, payloads","Custom View: onMeasure, onLayout, onDraw"],"Build a list with DiffUtil and 2 view types."],
+["Jetpack Compose basics",["Composables, modifiers, layouts","State, remember, rememberSaveable","State hoisting, slot APIs","LazyColumn, keys"],"Rebuild one XML screen in Compose."],
+["Compose deep dive",["Recomposition and stability, @Stable/@Immutable","Side effects: LaunchedEffect, DisposableEffect, rememberUpdatedState","derivedStateOf, snapshotFlow","Compose navigation, theming, interop with Views"],"Find and fix an unnecessary recomposition."],
+["Architecture: MVVM, MVI, Clean",["MVC vs MVP vs MVVM vs MVI","Unidirectional data flow","Clean Architecture layers and use cases","Single source of truth"],"Draw the layers for a login + feed feature."],
+["Dependency Injection",["DI concept and benefits","Hilt: @HiltAndroidApp, @Inject, @Module, @Provides vs @Binds","Scopes, qualifiers, assisted injection","Dagger vs Hilt vs Koin"],"Wire Repository + ViewModel with Hilt."],
+["Local storage",["Room: entities, DAO, relations, migrations","Flow with Room, transactions","DataStore vs SharedPreferences","Files, scoped storage"],"Create a Room DB with one migration."],
+["Networking",["Retrofit, OkHttp interceptors","Serialization: Gson, Moshi, kotlinx.serialization","Error handling with a Result wrapper","Caching, timeouts, auth token refresh"],"Add an auth interceptor with token refresh."],
+["Paging 3 and WorkManager",["PagingSource, RemoteMediator","Offline-first with Room + network","WorkManager: constraints, chaining, expedited","Choosing Service vs WorkManager vs AlarmManager"],"Build a paged list with a RemoteMediator (outline)."],
+["Performance and memory",["Memory leaks, LeakCanary, Profiler","Startup time: App Startup, baseline profiles","Jank, overdraw, layout inspector","Bitmaps, image loading (Coil/Glide)"],"Profile one screen and write down 3 improvements."],
+["Security",["Keystore, EncryptedSharedPreferences","Certificate pinning, HTTPS","R8, ProGuard, obfuscation","Biometric auth, root detection, secure storage of tokens"],"Add certificate pinning to OkHttp."],
+["Testing",["Unit tests: JUnit, MockK, Turbine","ViewModel and coroutine tests","UI tests: Espresso, Compose test","Testing pyramid, fakes vs mocks, TDD"],"Write 3 tests for a ViewModel."],
+["Gradle, modules, CI/CD",["Build types, flavors, signing","Version catalogs, convention plugins","Multi-module structure, feature modules","CI/CD pipeline, Play release, staged rollout, AAB"],"Design a module layout for a mid-size app."],
+["Modern Android and platform changes",["Permissions model, runtime permissions","Background limits, doze, exact alarms","Android 13/14/15 behavior changes","Edge-to-edge, predictive back, Photo Picker"],"List 5 breaking changes you handled or would handle."],
+["System design 1: offline-first and chat",["Requirements, constraints, API contract","Offline-first with local DB as source of truth","Chat: real-time (WebSocket/FCM), message states","Sync, retries, conflict resolution"],"Design a chat app for 15 minutes out loud."],
+["System design 2: feed, images, notifications",["Infinite feed with Paging","Image cache design, memory + disk","Push notifications and deep links","Analytics, feature flags, crash reporting"],"Design an Instagram-style feed."],
+["Coding round and DSA",["Arrays, strings, hashmaps, two pointers","Stack/queue, recursion, LRU cache","Binary search, trees basics","Kotlin-idiomatic solutions and complexity"],"Solve 3 easy/medium problems in Kotlin."],
+["Mock interview and behavioral",["Project walkthrough (STAR stories)","SDLC, Agile/Scrum, code review, CI/CD answers","Handling conflict, deadlines, mentoring","Questions to ask the interviewer; salary talk"],"Record yourself answering 5 questions; do a final full mock."]
+];
+const KEY="android30";
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function render(){
+  const list=document.getElementById("list");list.innerHTML="";
+  D.forEach((d,i)=>{
+    const n=i+1,wk=Math.min(Math.floor(i/7),3)===3&&i>=28?4:Math.floor(i/7);
+    if(i%7===0||i===28){const h=document.createElement("div");h.className="week";h.textContent=W[i===28?4:Math.floor(i/7)];list.appendChild(h)}
+    const el=document.createElement("div");el.className="day"+(state[n]?" done":"");
+    el.innerHTML=`<div class="hd"><span class="num">Day ${n}</span><span class="ttl">${d[0]}</span><span class="pill">${state[n]?"Done":"1 hr"}</span></div>
+    <div class="bd"><h4>Topics</h4><ul>${d[1].map(t=>`<li>${t}</li>`).join("")}</ul>
+    <h4>Practice</h4><div>${d[2]}</div>
+    <div class="slot"><span>0-15 min: concepts</span><span>15-40 min: interview Q&amp;A</span><span>40-60 min: practice</span></div>
+    <label><input type="checkbox" ${state[n]?"checked":""}> Mark day complete</label></div>`;
+    el.querySelector(".hd").onclick=()=>el.classList.toggle("open");
+    el.querySelector("input").onchange=e=>{state[n]=e.target.checked;save();render();update()};
+    list.appendChild(el);
+  });
+  update();
+}
+function update(){
+  const c=Object.values(state).filter(Boolean).length;
+  document.getElementById("fill").style.width=(c/30*100)+"%";
+  document.getElementById("count").textContent=c+" / 30 days";
+}
+function resetAll(){if(confirm("Reset all progress?")){state={};save();render()}}
+render();
+</script>
+</body>
+</html>

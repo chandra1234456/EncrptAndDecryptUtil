@@ -1,0 +1,749 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cvKYCDetails"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:elevation="@dimen/dp_0"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/dp_12"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:strokeColor="@color/white"
+    app:strokeWidth="@dimen/dp_0">
+
+    <!-- ONE flat ConstraintLayout. Every view is a direct child. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/dp_10"
+        android:paddingVertical="@dimen/dp_15">
+
+        <!-- ===================== HEADER ===================== -->
+        <TextView
+            android:id="@+id/tvKYCDetails"
+            style="@style/TextView.Barlow.medium.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:text="Nominee Details"
+            android:textSize="@dimen/sp_18"
+            app:layout_constraintEnd_toStartOf="@+id/tvKYCDetailsStatus"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvKYCDetailsStatus"
+            style="@style/CardStatusTextStyle"
+            android:layout_marginEnd="@dimen/dp_15"
+            android:background="@drawable/bg_completed_label"
+            android:paddingHorizontal="@dimen/dp_10"
+            android:paddingVertical="4dp"
+            android:text="@string/kcc_pending_progress"
+            app:layout_constraintBottom_toBottomOf="@+id/kycDetailsDropDown"
+            app:layout_constraintEnd_toStartOf="@+id/kycDetailsDropDown"
+            app:layout_constraintTop_toTopOf="@+id/kycDetailsDropDown" />
+
+        <ImageView
+            android:id="@+id/kycDetailsDropDown"
+            style="@style/openCloseArrow"
+            android:layout_marginEnd="2dp"
+            android:src="@drawable/ic_arrow_up_card"
+            app:layout_constraintBottom_toBottomOf="@+id/tvKYCDetails"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tvKYCDetails" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/headerBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:barrierMargin="@dimen/dp_10"
+            app:constraint_referenced_ids="tvKYCDetails,tvKYCDetailsStatus,kycDetailsDropDown" />
+
+        <!-- ===================== KYC BODY ===================== -->
+
+        <!-- Mobile number + verify -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvMobileNumber"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:text="Mobile Number"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/headerBarrier" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMobileNumber"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="10dp"
+            app:endIconMode="custom"
+            app:layout_constraintEnd_toStartOf="@id/btnVerifyMobileNumber"
+            app:layout_constraintHorizontal_weight="0.65"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvMobileNumber">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/tieMobileNumber"
+                style="@style/EditTextFieldsForLeftCurved"
+                android:digits="1234567890"
+                android:gravity="center|start"
+                android:hint="Mobile Number"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1"
+                android:minHeight="@dimen/dp_55"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnVerifyMobileNumber"
+            style="@style/VerifyButtonStyle"
+            android:layout_width="0dp"
+            android:text="Verify"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="0.35"
+            app:layout_constraintStart_toEndOf="@id/tilMobileNumber"
+            app:layout_constraintTop_toBottomOf="@id/tvMobileNumber" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/mobileRowBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="tilMobileNumber,btnVerifyMobileNumber" />
+
+        <!-- Aadhaar + verify -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/aadhaarNumberTxt"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:text="Aadhaar Number"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/mobileRowBarrier" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilAadhaarNumber"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="10dp"
+            app:endIconMode="custom"
+            app:layout_constraintEnd_toStartOf="@id/btnVerifyAadhaarNumber"
+            app:layout_constraintHorizontal_weight="0.65"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/aadhaarNumberTxt">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/tieAadhaarNumber"
+                style="@style/EditTextFieldsForLeftCurved"
+                android:digits="1234567890"
+                android:focusable="false"
+                android:gravity="center|start"
+                android:hint="Aadhaar Number"
+                android:inputType="none"
+                android:maxLength="14"
+                android:maxLines="1"
+                android:minHeight="@dimen/dp_55"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnVerifyAadhaarNumber"
+            style="@style/VerifyButtonStyle"
+            android:layout_width="0dp"
+            android:text="Verify"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="0.35"
+            app:layout_constraintStart_toEndOf="@id/tilAadhaarNumber"
+            app:layout_constraintTop_toBottomOf="@id/aadhaarNumberTxt" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/aadhaarRowBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="tilAadhaarNumber,btnVerifyAadhaarNumber" />
+
+        <!-- PAN + verify -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/panNumberTxt"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:text="PAN"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/aadhaarRowBarrier" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPanNumber"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="10dp"
+            app:endIconMode="custom"
+            app:layout_constraintEnd_toStartOf="@id/btnVerifyPanNumber"
+            app:layout_constraintHorizontal_weight="0.65"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/panNumberTxt">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/tiePanNumber"
+                style="@style/EditTextFieldsForLeftCurved"
+                android:digits="@string/digits_AlphaNumericPan"
+                android:gravity="center|start"
+                android:hint="PAN"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:maxLength="10"
+                android:maxLines="1"
+                android:minHeight="@dimen/dp_55"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnVerifyPanNumber"
+            style="@style/VerifyButtonStyle"
+            android:layout_width="0dp"
+            android:text="Verify"
+            android:textAllCaps="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="0.35"
+            app:layout_constraintStart_toEndOf="@id/tilPanNumber"
+            app:layout_constraintTop_toBottomOf="@id/panNumberTxt" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/panRowBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="tilPanNumber,btnVerifyPanNumber" />
+
+        <!-- Voter ID + verify -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/voterIdTxt"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:text="Voter Id"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/panRowBarrier" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilVoterId"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="10dp"
+            app:endIconMode="custom"
+            app:layout_constraintEnd_toStartOf="@id/btnVerifyVoterId"
+            app:layout_constraintHorizontal_weight="0.65"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/voterIdTxt">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/tieVoterId"
+                style="@style/EditTextFieldsForLeftCurved"
+                android:digits="1234567890"
+                android:gravity="center|start"
+                android:hint="Voter Id"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:maxLength="14"
+                android:maxLines="1"
+                android:minHeight="@dimen/dp_55"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnVerifyVoterId"
+            style="@style/VerifyButtonStyle"
+            android:layout_width="0dp"
+            android:text="Verify"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="0.35"
+            app:layout_constraintStart_toEndOf="@id/tilVoterId"
+            app:layout_constraintTop_toBottomOf="@id/voterIdTxt" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/voterRowBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:barrierMargin="@dimen/dp_10"
+            app:constraint_referenced_ids="tilVoterId,btnVerifyVoterId" />
+
+        <!-- ===================== PERSONAL DETAILS BODY ===================== -->
+
+        <!-- Title -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvTitle"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="Title"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/voterRowBarrier" />
+
+        <com.atyati.ganaseva.federal.activity.customSpinnerDropDown.CustomSpinnerDropDownView
+            android:id="@+id/csTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+        <!-- First name -->
+        <TextView
+            android:id="@+id/tvFirstname"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:layout_marginTop="0dp"
+            android:text="First Name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/csTitle" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlFirstname"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvFirstname">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etFirstname"
+                style="@style/EditTextFieldsCurved"
+                android:layout_width="match_parent"
+                android:hint="Enter First Name"
+                android:inputType="text|textNoSuggestions"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textSize="@dimen/sp_14" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Middle name -->
+        <TextView
+            android:id="@+id/tvMiddlename"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:layout_marginTop="0dp"
+            android:text="Middle Name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlFirstname" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlMiddlename"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvMiddlename">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etMiddlename"
+                style="@style/EditTextFieldsCurved"
+                android:layout_width="match_parent"
+                android:hint="Enter Middle Name"
+                android:inputType="text|textNoSuggestions"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textSize="@dimen/sp_14" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Last name -->
+        <TextView
+            android:id="@+id/tvLastname"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:layout_marginTop="0dp"
+            android:text="Last Name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlMiddlename" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlLastname"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvLastname">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etLastname"
+                style="@style/EditTextFieldsCurved"
+                android:layout_width="match_parent"
+                android:hint="Enter Last Name"
+                android:inputType="text|textNoSuggestions"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textSize="@dimen/sp_14" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Gender -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvGender"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="Gender"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlLastname" />
+
+        <com.atyati.ganaseva.federal.activity.customSpinnerDropDown.CustomSpinnerDropDownView
+            android:id="@+id/csGender"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvGender" />
+
+        <!-- DOB -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvDob"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:layout_marginEnd="@dimen/dp_10"
+            android:text="DOB"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/csGender" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDob"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/dp_10"
+            android:layout_marginEnd="@dimen/dp_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvDob">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etDob"
+                style="@style/EditTextFieldsCurved"
+                android:clickable="true"
+                android:enabled="true"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:hint="DOB"
+                android:inputType="none|textNoSuggestions"
+                android:singleLine="true"
+                android:textColorHint="#B2B2B2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Mobile number (personal). IDs renamed: they clashed with the KYC mobile ids -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvPersonalMobileNumber"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="Mobile Number"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilDob" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPersonalMobileNumber"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/dp_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPersonalMobileNumber">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/tiePersonalMobileNumber"
+                style="@style/EditTextFieldsCurved"
+                android:hint="Mobile Number"
+                android:inputType="number|textNoSuggestions"
+                android:maxLength="10"
+                android:singleLine="true"
+                android:textColorHint="#B2B2B2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Marital status -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvMartialStatus"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="Martial Status"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilPersonalMobileNumber" />
+
+        <com.atyati.ganaseva.federal.activity.customSpinnerDropDown.CustomSpinnerDropDownView
+            android:id="@+id/csMartialStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvMartialStatus" />
+
+        <!-- Father name -->
+        <TextView
+            android:id="@+id/tvFathername"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:layout_marginTop="0dp"
+            android:text="Father Name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/csMartialStatus" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlFathername"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvFathername">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etFathername"
+                style="@style/EditTextFieldsCurved"
+                android:layout_width="match_parent"
+                android:hint="Enter Father Name"
+                android:inputType="text|textNoSuggestions"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textSize="@dimen/sp_14" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Mother name -->
+        <TextView
+            android:id="@+id/tvMothername"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:layout_marginTop="0dp"
+            android:text="Mother Name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlFathername" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlMothername"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvMothername">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etMothername"
+                style="@style/EditTextFieldsCurved"
+                android:layout_width="match_parent"
+                android:hint="Enter Mother Name"
+                android:inputType="text|textNoSuggestions"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textSize="@dimen/sp_14" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Address line 1 -->
+        <TextView
+            android:id="@+id/tvAddressOne"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:text="Address Line 1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlMothername" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlAddressOne"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvAddressOne">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etAddressOne"
+                style="@style/EditTextFieldsCurved"
+                android:layout_width="match_parent"
+                android:hint="Enter Address 1"
+                android:inputType="text|textNoSuggestions"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textSize="@dimen/sp_14" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Address line 2 -->
+        <TextView
+            android:id="@+id/tvAddressTwo"
+            style="@style/FormLabelText"
+            android:layout_width="0dp"
+            android:text="Address Line 2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlAddressOne" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tlAddressTwo"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvAddressTwo">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etAddressTwo"
+                style="@style/EditTextFieldsCurved"
+                android:layout_width="match_parent"
+                android:hint="Enter Address Line 2"
+                android:inputType="text|textNoSuggestions"
+                android:maxLength="50"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textSize="@dimen/sp_14" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- State -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvState"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="State"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlAddressTwo" />
+
+        <com.atyati.ganaseva.federal.activity.customSpinnerDropDown.CustomSpinnerDropDownView
+            android:id="@+id/csState"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvState" />
+
+        <!-- City -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvCity"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="City"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/csState" />
+
+        <com.atyati.ganaseva.federal.activity.customSpinnerDropDown.CustomSpinnerDropDownView
+            android:id="@+id/csCity"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvCity" />
+
+        <!-- Village -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvVillage"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="Village"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/csCity" />
+
+        <com.atyati.ganaseva.federal.activity.customSpinnerDropDown.CustomSpinnerDropDownView
+            android:id="@+id/csVillage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvVillage" />
+
+        <!-- Pincode -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvPincode"
+            style="@style/TextView.Barlow.regular.black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_15"
+            android:text="Pincode"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/csVillage" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPincode"
+            style="@style/CustomTextInputLayoutStyle"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/dp_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPincode">
+
+            <com.atyati.ganaseva.federal.utils.NoCopyPasteEditText
+                android:id="@+id/etPincode"
+                style="@style/EditTextFieldsCurved"
+                android:hint="Pincode"
+                android:inputType="number|textNoSuggestions"
+                android:maxLength="2"
+                android:singleLine="true"
+                android:textColorHint="#B2B2B2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===================== SHOW / HIDE GROUPS =====================
+             These replace the old kycDetailsBodyLayout / personalDetailsBodyLayout containers.
+             Toggle them from code: binding.kycDetailsBodyGroup.visibility = View.GONE -->
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/kycDetailsBodyGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:constraint_referenced_ids="tvMobileNumber,tilMobileNumber,btnVerifyMobileNumber,aadhaarNumberTxt,tilAadhaarNumber,btnVerifyAadhaarNumber,panNumberTxt,tilPanNumber,btnVerifyPanNumber,voterIdTxt,tilVoterId,btnVerifyVoterId" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/personalDetailsBodyGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:constraint_referenced_ids="tvTitle,csTitle,tvFirstname,tlFirstname,tvMiddlename,tlMiddlename,tvLastname,tlLastname,tvGender,csGender,tvDob,tilDob,tvPersonalMobileNumber,tilPersonalMobileNumber,tvMartialStatus,csMartialStatus,tvFathername,tlFathername,tvMothername,tlMothername,tvAddressOne,tlAddressOne,tvAddressTwo,tlAddressTwo,tvState,csState,tvCity,csCity,tvVillage,csVillage,tvPincode,tilPincode" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
