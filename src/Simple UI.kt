@@ -2,6 +2,7 @@ import util.colorJsonInTextPane
 import util.getDecryptValue
 import util.getEncryptValue
 import util.isValidJson
+import update.AppInfo
 import util.showToast
 import java.awt.*
 import javax.swing.JButton
@@ -512,6 +513,10 @@ class SimpleUI {
             KeyStroke.getKeyStroke("control ENTER"), JComponent.WHEN_IN_FOCUSED_WINDOW
         )
         encryptButton.toolTipText = "Ctrl+Enter"
+        jFrame.rootPane.registerKeyboardAction(
+            { checkForUpdates() },
+            KeyStroke.getKeyStroke("control U"), JComponent.WHEN_IN_FOCUSED_WINDOW
+        )
 
         // ── Clear ────────────────────────────────────────────────────
         clearButton.addActionListener {
@@ -615,7 +620,7 @@ class SimpleUI {
                 font      = Font("Segoe UI", Font.BOLD, 14)
                 foreground = Theme.TEXT_PRIMARY
             })
-            add(JLabel("  v1.0  ·  AES-256").apply {
+            add(JLabel("  v${AppInfo.VERSION}  ·  AES-256").apply {
                 font      = Theme.FONT_LABEL
                 foreground = Theme.TEXT_SECONDARY
             })
@@ -773,7 +778,11 @@ class SimpleUI {
 
     fun show() {
         jFrame.isVisible = true
+        UpdateUi.checkOnStartup(jFrame)   // background check; shows a dialog only if a newer version exists
     }
+
+    /** Manual "Check for updates" (also reachable via Ctrl+U). */
+    private fun checkForUpdates() = UpdateUi.checkManually(jFrame)
 
     companion object {
         @JvmStatic
