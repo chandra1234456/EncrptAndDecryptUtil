@@ -3,14 +3,17 @@
 A Windows desktop utility (Kotlin + Swing) to encrypt and decrypt text with AES, format JSON/XML, and update itself
 from GitHub Releases.
 
+**Download the app:** [latest installer and release notes](https://github.com/chandra1234456/EncrptAndDecryptUtil/releases/latest)
+
 ## Contents
 1. [Features](#features)
 2. [Requirements](#requirements)
+   - [Download links](#download-links)
 3. [WiX setup](#wix-setup)
 4. [Git and GitHub CLI setup](#git-and-github-cli-setup)
 5. [Build](#build)
 6. [Release a new version](#release-a-new-version)
-7. [Install and share](#install-and-share)
+7. [MSI setup: install, update, uninstall](#msi-setup-install-update-uninstall)
 8. [Auto-update](#auto-update)
 9. [Troubleshooting](#troubleshooting)
 10. [Project layout](#project-layout)
@@ -37,6 +40,17 @@ Libraries are in `libs/` (Gson, Jackson). The JDK, IntelliJ and stdlib paths are
 edit them if yours differ.
 
 End users need none of this. The installer includes its own Java runtime.
+
+### Download links
+| Tool | Link |
+|---|---|
+| JDK 17 | https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html |
+| IntelliJ IDEA | https://www.jetbrains.com/idea/download/ |
+| Python 3 | https://www.python.org/downloads/windows/ |
+| Git | https://git-scm.com/download/win |
+| GitHub CLI | https://cli.github.com |
+| WiX Toolset 3.14 | https://github.com/wixtoolset/wix3/releases |
+| Kotlin stdlib 2.2.20 | https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.20/ |
 
 ## WiX setup
 1. Press the Windows key, open **Turn Windows features on or off**, tick **.NET Framework 3.5** and click OK.
@@ -109,14 +123,30 @@ Rules:
 - Always raise the version. A rebuilt file under the same number is not seen as an update.
 - Never change `$UpgradeUuid` in `build.ps1`; it lets a new installer replace the old one.
 
-## Install and share
-- Share `CryptoTool-<version>.msi` from the
-  [Releases page](https://github.com/chandra1234456/EncrptAndDecryptUtil/releases).
-- It installs per user (no admin rights) to `%LOCALAPPDATA%\CryptoTool`, with Desktop and Start menu shortcuts.
-- The installer shows a short progress bar and closes; there is no "Finished" screen.
-- Windows may show "Windows protected your PC" because the file is unsigned: **More info → Run anyway**.
-- The portable `dist\CryptoTool` folder also works if the whole folder is copied, but give users the `.msi`
-  so updates replace the right copy.
+## MSI setup: install, update, uninstall
+
+### Build the MSI
+1. Complete [WiX setup](#wix-setup).
+2. Close CryptoTool.
+3. Run `powershell -ExecutionPolicy Bypass -File build.ps1 -Installer`.
+4. The installer is `dist\installer\CryptoTool-<version>.msi`.
+
+### Install (new users)
+1. Download `CryptoTool-<version>.msi` from the
+   [latest release](https://github.com/chandra1234456/EncrptAndDecryptUtil/releases/latest).
+2. Double-click it. If Windows shows "Windows protected your PC" (the file is unsigned), click **More info → Run anyway**.
+3. A short progress bar appears and closes. There is no "Finished" screen.
+4. Open **CryptoTool** from the Desktop or Start menu.
+
+It installs for the current user only (no admin rights) to `%LOCALAPPDATA%\CryptoTool`.
+Java, WiX and a GitHub account are not needed.
+
+### Update (existing users)
+No manual download: the app offers the new version itself (see [Auto-update](#auto-update)).
+Users of a copied `dist\CryptoTool` folder or an older `.exe` should install the `.msi` once.
+
+### Uninstall
+Close CryptoTool, open **Add or remove programs**, find **CryptoTool** and click **Uninstall**.
 
 ## Auto-update
 1. At startup (at most every 6 hours) the app reads
