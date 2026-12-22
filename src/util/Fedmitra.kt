@@ -86,12 +86,22 @@ fun getDecryptValue(cipherText: String, key: String?): String {
     val gcmParameterSpec = GCMParameterSpec(128, ivBytes)
 
     cipher.init(Cipher.DECRYPT_MODE, secretKeySpec, gcmParameterSpec)
-    val cleanCipherText = cipherText
-        .replace("\\n", "")
-        .replace("\n", "")
-        .replace("\\u003d", "=")
-        .trim()
+    val cleanCipherText = cleanCipherText(cipherText)
     val decodedBytes = Base64.getDecoder().decode(cleanCipherText)
 
     return String(cipher.doFinal(decodedBytes), StandardCharsets.UTF_8)
+}
+/**
+ * Accepts cipher text as copied from JSON / logs, e.g.  "encrypted_payload": "ab\/cd+ef==",
+ * and returns plain Base64: drops the field name, quotes and trailing comma, and undoes JSON escapes.
+ */
+fun cleanCipherText(raw: String): String {
+    val field = Regex("\"[^\"]*\"\\s*:\\s*\"([^\"]*)\"")
+    val value = field.findAll(raw).singleOrNull()?.groupValues?.get(1) ?: raw
+    return value
+        .replace("\\/", "/")          // JSON escaped slash
+        .replace("\\u003d", "=")
+        .replace("\\n", "")
+        .replace("\\r", "")
+        .replace(Regex("[\\s\"\\\\,]"), "")   // none of these can occur in Base64
 }

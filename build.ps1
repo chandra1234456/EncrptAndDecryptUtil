@@ -57,7 +57,7 @@ if ($Installer) {
     $wix = Get-Command candle.exe -ErrorAction SilentlyContinue
     if (-not $wix) { throw 'WiX Toolset 3.x not found. Install it (choco install wixtoolset) and reopen the terminal.' }
     & "$J\jpackage.exe" --type msi @common --dest dist\installer `
-        --win-upgrade-uuid $UpgradeUuid --win-per-user-install --win-menu --win-shortcut `
+        --win-upgrade-uuid $UpgradeUuid --win-per-user-install --win-menu --win-menu-group CryptoTool --win-shortcut `
         --vendor 'CryptoTool' --description 'CryptoTool - AES encrypt / decrypt utility'
     if ($LASTEXITCODE) { throw 'jpackage (msi) failed' }
     Write-Host "Done: dist\installer\CryptoTool-$Version.msi"
