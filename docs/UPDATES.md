@@ -7,10 +7,10 @@
 3. **Update Now** downloads the `.msi` with a progress bar, checks its SHA-256 against `latest.json`
    (mismatch: file deleted, nothing runs), closes the app, runs `msiexec /passive`, then relaunches CryptoTool.
 4. **Remind Me Later** snoozes for 24 h. Checks happen at most every 6 h. `Ctrl+U` = manual check.
-- HTTPS only. Only a verified `.msi` inside `%LOCALAPPDATA%\CryptoTool\updates` is ever executed.
-- Logs: `%LOCALAPPDATA%\CryptoTool\logs\update.log`. State: `%LOCALAPPDATA%\CryptoTool\update-state.properties`.
+- HTTPS only. Only a verified `.msi` inside `%LOCALAPPDATA%\CryptoToolData\updates` is ever executed.
+- Logs: `%LOCALAPPDATA%\CryptoToolData\logs\update.log`. State: `%LOCALAPPDATA%\CryptoToolData\update-state.properties`.
 - Server URL is configurable (first match wins): `-Dcryptotool.update.url=...`, env `CRYPTOTOOL_UPDATE_URL`,
-  `update.properties` (`update.url=...`) next to the installed `.exe` or in `%LOCALAPPDATA%\CryptoTool`, then the default in `UpdateConfig.kt`.
+  `update.properties` (`update.url=...`) next to the installed `.exe` or in `%LOCALAPPDATA%\CryptoToolData`, then the default in `UpdateConfig.kt`.
 - The GitHub repo must be **public** so users need no login to download.
 
 ## One-time setup
@@ -50,7 +50,7 @@ Start menu + desktop shortcut).
 2. Set `AppInfo.VERSION = "1.0.1"`, run `release.ps1 -Notes "Test"` (no -Publish). Output: `dist\release\`.
 3. `cd dist\release` then `python -m http.server 8765 --bind 127.0.0.1`.
    Edit `latest.json` so `url` is `http://127.0.0.1:8765/CryptoTool-1.0.1.msi`.
-4. Create `%LOCALAPPDATA%\CryptoTool\update.properties` with `update.url=http://127.0.0.1:8765/latest.json`, and add
+4. Create `%LOCALAPPDATA%\CryptoToolData\update.properties` with `update.url=http://127.0.0.1:8765/latest.json`, and add
    `java-options=-Dcryptotool.update.allowLocalHttp=true` under `[JavaOptions]` in
    `%LOCALAPPDATA%\CryptoTool\app\CryptoTool.cfg`. Delete `update-state.properties` to skip the 6 h throttle.
 5. Start CryptoTool: the dialog appears. Click **Update Now**: progress bar, app closes, installer runs, 1.0.1 opens (title bar shows v1.0.1).

@@ -155,7 +155,7 @@ Close CryptoTool, open **Add or remove programs**, find **CryptoTool** and click
 3. **Update Now** downloads the installer, verifies SHA-256, closes the app, installs and reopens.
    **Remind Me Later** waits 24 hours.
 
-Only HTTPS is accepted, and only a verified `.msi` is run. Logs: `%LOCALAPPDATA%\CryptoTool\logs\update.log`.
+Only HTTPS is accepted, and only a verified `.msi` is run. Logs: `%LOCALAPPDATA%\CryptoToolData\logs\update.log`.
 
 Changing the server, and testing an update locally: see [docs/UPDATES.md](docs/UPDATES.md).
 

@@ -144,7 +144,7 @@ object StyledDialog {
         dialog.pack()
         dialog.setLocationRelativeTo(owner)
         dialog.isVisible = true
-    }
+    }   
 }
 
 // ─────────────────────────────────────────────

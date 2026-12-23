@@ -28,15 +28,16 @@ object UpdateInstaller {
             add(":wait")
             add("tasklist /FI \"PID eq $pid\" 2>nul | find \"$pid\" >nul")
             add("if not errorlevel 1 (ping -n 2 127.0.0.1 >nul & goto wait)")
-            add("msiexec /i \"${pkg.path}\" /passive /norestart")
+            add("msiexec /i \"${pkg.path}\" /passive /norestart /l*v \"${File(updatesDir, "install.log").path}\"")
+            add("set RESULT=%errorlevel%")
             if (exe != null) add("if exist \"${exe.path}\" start \"\" \"${exe.path}\"")
-            add("del \"${pkg.path}\" 2>nul")
-            add("(goto) 2>nul & del \"%~f0\"")
+            add("if %RESULT%==0 del \"${pkg.path}\" 2>nul")
+            add("del \"%~f0\"")
         }
         script.writeText(lines.joinToString("\r\n") + "\r\n", Charsets.US_ASCII)
 
         UpdateLog.log.info("Starting installer for ${pkg.name}; relaunch=${exe != null}")
-        ProcessBuilder("cmd.exe", "/c", "start", "", "/min", script.path)
+        ProcessBuilder("cmd.exe", "/c", "start", "", "/min", "cmd.exe", "/c", script.path)   // /c so the window closes when done
             .directory(updatesDir).start()
     }
 }

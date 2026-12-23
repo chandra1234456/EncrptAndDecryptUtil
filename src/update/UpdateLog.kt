@@ -6,12 +6,13 @@ import java.util.logging.Level
 import java.util.logging.Logger
 import java.util.logging.SimpleFormatter
 
-/** App data folder and update logger (file log in %LOCALAPPDATA%\CryptoTool\logs). */
+/** App data folder and update logger (file log in %LOCALAPPDATA%\CryptoToolData\logs). */
 object AppPaths {
     val dataDir: File by lazy {
         val base = System.getenv("LOCALAPPDATA")?.takeIf { it.isNotBlank() }
             ?.let { File(it) } ?: File(System.getProperty("user.home"), ".cryptotool-data")
-        File(base, AppInfo.NAME).also { it.mkdirs() }
+        // NOT AppInfo.NAME: %LOCALAPPDATA%\CryptoTool is the MSI install folder, which upgrades remove and replace
+        File(base, "${AppInfo.NAME}Data").also { it.mkdirs() }
     }
     val updatesDir: File get() = File(dataDir, "updates").also { it.mkdirs() }
 
